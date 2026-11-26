@@ -114,6 +114,74 @@
     animation: fadeUp 0.8s ease 0.2s both;
   }
 
+  /* ヒーロー：名前＋写真 */
+  .hero-person {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1.1rem; margin: 2rem 0 1.8rem;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .hero-person-photo {
+    width: 84px; height: 84px; border-radius: 50%;
+    object-fit: cover; object-position: center top;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 28px rgba(240,192,64,0.3);
+    flex-shrink: 0;
+  }
+  .hero-person-text { text-align: left; }
+  .hero-person-name {
+    font-family: 'Noto Serif JP', serif; font-weight: 900;
+    font-size: clamp(1.3rem, 3vw, 1.7rem); color: var(--white);
+    line-height: 1.3;
+  }
+  .hero-person-role {
+    font-size: clamp(0.8rem, 1.8vw, 0.95rem); color: var(--green-pale);
+    letter-spacing: 0.04em; margin-top: 0.2rem;
+  }
+  .hero-lead {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(1.15rem, 2.8vw, 1.6rem);
+    font-weight: 700; color: var(--gold-light); line-height: 1.8;
+    max-width: 760px; margin: 0 auto;
+    animation: fadeUp 0.8s ease 0.38s both;
+  }
+  .hero-lead strong { color: var(--gold); }
+
+  /* ヒーロー：タイトルと紹介の区切り */
+  .hero-divider {
+    width: 70px; height: 3px; margin: 2.6rem auto 2.4rem;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    box-shadow: 0 0 16px rgba(240,192,64,0.5);
+    animation: fadeUp 0.8s ease 0.28s both;
+  }
+  /* ヒーロー：紹介コピー（右脳に刺さる段組み） */
+  .hero-intro {
+    max-width: 680px; margin: 0 auto;
+    animation: fadeUp 0.8s ease 0.42s both;
+  }
+  .hero-intro p {
+    font-family: 'Noto Serif JP', serif;
+    color: var(--green-pale); line-height: 1.95;
+    font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+    margin-bottom: 1.4rem;
+  }
+  .hero-intro .hero-intro-big {
+    font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+    font-weight: 900; color: var(--white); line-height: 1.7;
+  }
+  .hero-intro .hero-intro-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    color: var(--gold); letter-spacing: 0.03em; line-height: 1;
+    text-shadow: 0 0 30px rgba(240,192,64,0.45);
+    vertical-align: -0.08em; margin: 0 0.15em;
+  }
+  .hero-intro .hero-intro-last {
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    font-weight: 900; color: var(--white); line-height: 1.75;
+    margin-top: 2.2rem;
+  }
+  .hero-intro strong { color: var(--gold); }
+
   /* 対話→風土→利益フロー */
   .hero-flow {
     display: flex; align-items: center; justify-content: center;
@@ -597,11 +665,20 @@
     box-shadow:0 8px 28px rgba(240,192,64,0.55);
   }
   .dialogue-card-sub {
-    display:inline-block; margin-top:1rem; font-size:0.85rem; color:var(--green-pale);
-    text-decoration:none; border-bottom:1px solid rgba(200,240,216,0.3); padding-bottom:2px;
-    transition:color 0.2s, border-color 0.2s;
+    display:inline-flex; align-items:center; gap:0.4rem;
+    margin-top:1.1rem; font-size:0.98rem; font-weight:700;
+    color:var(--gold-light); text-decoration:none;
+    background:rgba(240,192,64,0.08);
+    border:1.5px solid var(--gold); border-radius:50px;
+    padding:0.6rem 1.5rem;
+    transition:background 0.2s, color 0.2s, transform 0.2s;
   }
-  .dialogue-card-sub:hover { color:var(--gold-light); border-color:var(--gold-light); }
+  .dialogue-card-sub::before {
+    content:'📖'; font-size:0.95em; line-height:1;
+  }
+  .dialogue-card-sub:hover {
+    background:var(--gold); color:var(--green-deep); transform:translateY(-2px);
+  }
 
   /* ===== DIALOGUE SECTION ===== */
   .dialogue-section { background: #1a6b3c; }
@@ -710,6 +787,49 @@
     color:var(--white) !important; text-align:center; margin-top:2.5rem !important;
     padding-top:2rem; border-top:1px solid rgba(45,155,90,0.3);
   }
+  /* My Story：右脳に刺さる断定コピー */
+  .voice-punch {
+    font-family:'Noto Serif JP',serif; text-align:center;
+    font-size:clamp(1.5rem,4.2vw,2.6rem) !important; font-weight:900 !important;
+    color:var(--white) !important; line-height:1.65 !important;
+    margin:0 auto 2.4rem !important;
+  }
+  .voice-punch strong {
+    color:var(--gold) !important;
+    text-shadow:0 0 36px rgba(240,192,64,0.4);
+  }
+  .voice-sub {
+    font-family:'Noto Serif JP',serif; text-align:center;
+    font-size:clamp(1.05rem,2.5vw,1.4rem) !important; font-weight:700 !important;
+    color:var(--green-pale) !important; line-height:1.9 !important;
+    margin:0 auto 2.4rem !important;
+  }
+  .voice-sub strong { color:var(--gold-light) !important; }
+  /* My Story：締め（2つの対話への予告）*/
+  .voice-finale { text-align:center; margin-top:2.8rem; padding-top:2.4rem; border-top:1px solid rgba(45,155,90,0.3); }
+  .voice-finale-lead {
+    font-family:'Noto Serif JP',serif; font-weight:700;
+    font-size:clamp(1.05rem,2.4vw,1.35rem); color:var(--green-pale);
+    line-height:1.7; margin-bottom:1rem;
+  }
+  .voice-finale-head {
+    font-family:'Noto Serif JP',serif; font-weight:900;
+    font-size:clamp(1.5rem,4vw,2.4rem); color:var(--white);
+    line-height:1.5; display:flex; align-items:center; justify-content:center;
+    flex-wrap:wrap; gap:0.3em;
+  }
+  .voice-finale-num {
+    font-family:'Bebas Neue',sans-serif; color:var(--gold);
+    font-size:clamp(3.2rem,9vw,5rem); line-height:0.9; letter-spacing:0.02em;
+    text-shadow:0 0 36px rgba(240,192,64,0.5); margin:0 0.08em;
+  }
+  .voice-finale-tags { display:flex; align-items:center; justify-content:center; gap:1.2rem; margin-top:1.6rem; flex-wrap:wrap; }
+  .voice-finale-tag {
+    font-family:'Noto Serif JP',serif; font-weight:900;
+    font-size:clamp(1.05rem,2.6vw,1.4rem); color:var(--gold-light);
+    letter-spacing:0.05em;
+  }
+  .voice-finale-sep { color:var(--green-light); font-size:1.1rem; }
 
   /* ===== EMPATHY ===== */
   .empathy-section { background: #051510; }
@@ -793,6 +913,29 @@
   }
   .commit-text { font-size:clamp(1.05rem,2.4vw,1.25rem); color:var(--white); font-weight:700; }
 
+  /* Our Commitment：3つの軸 */
+  .axis-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:3.5rem; }
+  @media(max-width:720px){ .axis-grid { grid-template-columns:1fr; max-width:460px; margin-left:auto; margin-right:auto; } }
+  .axis-card {
+    position:relative; text-align:left;
+    background:linear-gradient(160deg, var(--green-dark) 0%, #0a3320 100%);
+    border:1px solid var(--green-mid); border-radius:16px;
+    padding:2rem 1.7rem 1.8rem; transition:border-color 0.25s, transform 0.25s;
+  }
+  .axis-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+  .axis-card::before {
+    content:''; position:absolute; top:0; left:1.7rem; right:1.7rem; height:3px;
+    background:linear-gradient(90deg, var(--gold), transparent);
+    border-radius:0 0 3px 3px;
+  }
+  .axis-num { font-family:'Bebas Neue',sans-serif; font-size:1.9rem; color:var(--gold); line-height:1; letter-spacing:0.05em; }
+  .axis-label {
+    font-family:'Noto Serif JP',serif; font-weight:900;
+    font-size:clamp(1.3rem,3vw,1.6rem); color:var(--white);
+    margin:0.5rem 0 0.9rem; letter-spacing:0.04em;
+  }
+  .axis-desc { font-size:0.98rem; color:var(--green-pale); line-height:1.85; }
+
 
   .note-link-btn {
     display:inline-block; background:var(--gold); color:var(--green-deep);
@@ -819,6 +962,32 @@
   }
 
 
+  /* ===== 土台：コーチングスキル ===== */
+  .foundation-box {
+    max-width: 640px; margin: 3.5rem auto 0;
+    background: linear-gradient(135deg, rgba(240,192,64,0.14) 0%, rgba(240,192,64,0.05) 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: 16px; padding: 1.8rem 2rem; text-align: center;
+  }
+  .foundation-label {
+    font-size: 0.9rem; letter-spacing: 0.18em; color: var(--gold-light);
+    font-weight: 700; margin-bottom: 0.6rem;
+  }
+  .foundation-box p {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 900;
+    color: var(--white); line-height: 1.6;
+  }
+  .foundation-box strong { color: var(--gold); }
+
+  /* セクション見出しの問いかけ（やや小さく・やわらかく）*/
+  .section-title-q {
+    display:block; margin-top:1rem;
+    font-size:clamp(1.05rem,2.6vw,1.5rem);
+    font-weight:700; color:var(--gold-light);
+    letter-spacing:0.02em;
+  }
+
   /* ===== カテゴリ締め文（全セクション統一）===== */
   .section-closer {
     font-family:'Noto Serif JP',serif !important;
@@ -837,8 +1006,8 @@
 <!-- NAV -->
 <nav id="main-nav">
   <ul class="nav-links">
-    <li><a href="#voice">想い</a></li>
     <li><a href="#problem">課題</a></li>
+    <li><a href="#voice">想い</a></li>
     <li><a href="#dialogue">2つの対話</a></li>
     <li><a href="#companion">伴走</a></li>
     <li><a href="#results">実績</a></li>
@@ -859,62 +1028,74 @@
     <p class="hero-eyebrow">Happy Happy Nico ／ 組織風土開発</p>
     <h1 class="hero-title">
       モノづくりの現場に<br><span class="hero-title-big">極上の対話を</span></h1>
-    <p class="hero-origin hero-origin-spaced">現場の意欲を引き出せるのは、仕組みでも、資料でもありません<br>人と人との対話です</p>
+    <div class="hero-divider"></div>
+
+    <div class="hero-person">
+      <img src="Sueoka.png" alt="末岡 良章" class="hero-person-photo">
+      <div class="hero-person-text">
+        <div class="hero-person-name">末岡 良章</div>
+        <div class="hero-person-role">すえおか よしあき ／ Happy Happy Nico 代表</div>
+      </div>
+    </div>
+
+    <div class="hero-intro">
+      <p class="hero-intro-big">4,000人規模の開発組織の<br>組織風土改革をリードしてきた、<br>一人の<strong>エンジニア</strong>です。</p>
+      <p>やってきたことは、泥臭く、愚直な<br><strong>現場との対話</strong>。</p>
+      <p>その数、<span class="hero-intro-num">1,500</span>回超。</p>
+      <p class="hero-intro-last">この現場で見えてきた<strong>実践知</strong>で、<br>あなたの組織の風土を、変えていきます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ② PROBLEM：なぜ対話なのか -->
+<section class="problem-section" id="problem">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">The Problem</span>
+      <h2 class="section-title">仕組みは、整えた。<br>なのに、現場が動かない。<br><span class="section-title-q">そう感じたことは、ありませんか？</span></h2>
+      <p class="section-lead">制度を変えた。ルールを敷いた。研修も重ねた。<br>やれることは、やってきたはずなのに。<br>なぜか、現場の熱は上がらない。</p>
+    </div>
+    <div class="gap-cards reveal">
+      <div class="gap-card">
+        <div class="gap-card-label">整えてきたもの</div>
+        <h3>立派な「仕組み」</h3>
+        <ul class="gap-card-list">
+          <li>評価制度を見直す</li>
+          <li>組織の構造を変える</li>
+          <li>研修・教育を届ける</li>
+        </ul>
+        <p class="gap-card-turn">それでも、人の心までは動かせない</p>
+      </div>
+      <div class="gap-card highlight">
+        <div class="gap-card-label">足りなかったもの</div>
+        <h3>一人ひとりの「納得」</h3>
+        <ul class="gap-card-list">
+          <li>なぜ、それをやるのか</li>
+          <li>自分は、どう在りたいのか</li>
+          <li>本音で、何を思っているのか</li>
+        </ul>
+        <p class="gap-card-turn">ここが満たされて、はじめて人は動く</p>
+      </div>
+    </div>
+    <div class="insight-box reveal">
+      <p class="section-closer">仕組みに、<strong>血を通わせる</strong>もの。<br>それが、<strong>「対話」</strong>です。</p>
+    </div>
   </div>
 </section>
 
 <!-- ①-3 VOICE：わたしの声 -->
 <section class="voice-section" id="voice">
   <div class="container-narrow">
-    <div class="reveal">
+    <div class="reveal text-center">
       <span class="section-tag">My Story</span>
-      <p class="voice-lead">現場の方々と1,000回以上の会話をして、<br>たどり着いた答えがあります。</p>
     </div>
 
     <div class="voice-body reveal">
-      <p class="voice-big">意欲を生むのも、対立をなくすのも、人を動かすのも、<br>すべて<strong>「対話」</strong>です。</p>
+      <p class="voice-punch">意欲も、対立も、人を動かすのも。<br>すべては、<strong>対話</strong>だった。</p>
 
-      <p>人を動かすのは、感情に届く言葉です。<br>綺麗な教科書どおりの言葉は、必要ありません。</p>
+      <p class="voice-sub">現場と何度も対話を重ねて、<br>積み上げてきた経験です。</p>
 
-      <p>ただ、ひたむきに、<strong>相手を想う気持ち</strong>が、<br>人に意欲と活力を与えていきます。</p>
-
-      <p class="voice-closer section-closer">そんな対話を、<br>モノづくりの現場に届けます。</p>
-    </div>
-  </div>
-</section>
-
-<!-- ② PROBLEM：共感フェーズ -->
-<section class="problem-section" id="problem">
-  <div class="container">
-    <div class="reveal">
-      <span class="section-tag">The Problem</span>
-      <h2 class="section-title">誰もが、良くしたいと思っている<br>なのに、想いがすれ違う。</h2>
-      <p class="section-lead">上司も、現場も、必死に「より良くなるように」と、考えています<br>なのに、なぜか想いがすれ違い、<br>「自分の声が届かない」とお互が感じていませんか？</p>
-    </div>
-    <div class="gap-cards reveal">
-      <div class="gap-card">
-        <div class="gap-card-label">上司の想い</div>
-        <h3>もっと成果を出せるようにしたい</h3>
-        <ul class="gap-card-list">
-          <li>仕組みを変える</li>
-          <li>構造を変える</li>
-          <li>教育を届ける</li>
-        </ul>
-        <p class="gap-card-turn">なのに、なぜか想いが響かない</p>
-      </div>
-      <div class="gap-card highlight">
-        <div class="gap-card-label">部下の想い</div>
-        <h3>もっと成果を出したい</h3>
-        <ul class="gap-card-list">
-          <li>こんなものが作りたい</li>
-          <li>こういうルールの方がいい</li>
-          <li>こう評価してほしい</li>
-        </ul>
-        <p class="gap-card-turn">なのに、なぜか想い通りにならない</p>
-      </div>
-    </div>
-    <div class="insight-box reveal">
-      <p class="section-closer">何が必要なのか？<br>それは、<strong>「対話」</strong>です。<br>私たちはその課題を、現場に伴走しながら解決します</p>
+      <p class="voice-closer section-closer">その経験で得たこと。<br>大切なのは、<strong>2つの対話</strong>です。</p>
     </div>
   </div>
 </section>
@@ -924,7 +1105,7 @@
   <div class="container">
     <div class="reveal text-center">
       <span class="section-tag">Two Dialogues</span>
-      <h2 class="section-title">わたしが届けるのは、<br>2つの対話です</h2>
+      <h2 class="section-title">縦の対話と、横の対話</h2>
       <p class="section-lead" style="margin:0 auto;">組織に対話を根付かせる。そのために、方向の異なる2つの取り組みがあります。</p>
     </div>
 
@@ -949,13 +1130,51 @@
       </div>
     </div>
 
+    <div class="foundation-box reveal">
+      <div class="foundation-label">この2つの対話の土台</div>
+      <p>すべてを支えるのは、<br><strong>コーチングスキル</strong>です。</p>
+    </div>
+
     <div class="dialogue-bridge reveal">
-      <p class="section-closer">縦と横。この2つの対話が噛み合ったとき、<br><strong>現場は、自ら動き出します。</strong></p>
+      <p class="section-closer">縦と横。この2つの対話が噛み合ったとき、<br><strong>現場の声は、確実に変わります。</strong></p>
     </div>
   </div>
 </section>
 
 
+
+<!-- ⑤-2 COMPANION：伴走 -->
+<section class="companion-section" id="companion">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-tag">Our Commitment</span>
+      <h2 class="section-title">3つの軸で、届けます</h2>
+      <p class="section-lead" style="margin:0 auto;">知って終わり、ではありません。理解し、現場で実践し、定着するまで。一本につながった流れで、変化を現場に根づかせます。</p>
+    </div>
+
+    <div class="axis-grid reveal">
+      <div class="axis-card">
+        <div class="axis-num">01</div>
+        <div class="axis-label">教育</div>
+        <p class="axis-desc">知識と体感の両面から、ノウハウを腹落ちするまで理解します。</p>
+      </div>
+      <div class="axis-card">
+        <div class="axis-num">02</div>
+        <div class="axis-label">実践</div>
+        <p class="axis-desc">現場に合わせてカスタマイズしたワークショップを提供します。</p>
+      </div>
+      <div class="axis-card">
+        <div class="axis-num">03</div>
+        <div class="axis-label">継続</div>
+        <p class="axis-desc">実践後の定着に向けて、定期的に伴走し続けます。</p>
+      </div>
+    </div>
+
+    <div class="companion-quote reveal">
+      <p class="section-closer">研修だけで、終わりません。<br>現場が変わるその日まで、<strong>泥臭く伴走します。</strong></p>
+    </div>
+  </div>
+</section>
 
 <!-- ⑥ RESULTS：実績 -->
 <section class="results-section" id="results">
@@ -967,12 +1186,12 @@
     </div>
     <div class="reveal">
       <div class="voice-cards">
-        <div class="voice-card"><div class="voice-card-text">1on1をやるようになって、最初は「何のために？」と思っていました。毎回の1on1の際に、考えていることや抱えている課題に対して向き合ってれて助かっています。今は1on1が楽しみになっています。</div></div>
-        <div class="voice-card"><div class="voice-card-text">自分の成果に対して評価されているのか分かりにくかったのですが、組織風土の取り組みを通じて、自分の成果を賞賛してもらえることが増えました。</div></div>
-        <div class="voice-card"><div class="voice-card-text">上長が定期的に全員で未来に向けてディスカッションする場を作ってくれるようになりました。普段は目の前の業務でいっぱいいっぱいですが、このような機会があることで未来への意欲が湧いてきます。</div></div>
-        <div class="voice-card"><div class="voice-card-text">上長がしやすい場を作ってくれるようになりました。また、相談すれば有効なアドバイスをいただけて悩みが解消することが多く、モチベーションの維持向上につながっている</div></div>
-        <div class="voice-card"><div class="voice-card-text">上位方針がぼんやりしていて、よくわからなかったのですが、上長が1on1の場で上位方針を、かみ砕いて伝えてれました。自分の業務の位置づけが理解でき、モチベーションが湧きました</div></div>
-        <div class="voice-card"><div class="voice-card-text">悩みを悟られないように振舞っていましたが、チームビルヂングの取り組みによって、悩みは仲間と共有できるようになりました。また、仲間から声をかけてくれることが多くなりました。</div></div>
+        <div class="voice-card"><div class="voice-card-text">毎週1on1をやっていただき、役割認識や取り組むべき活動について十分意見交換できている</div></div>
+        <div class="voice-card"><div class="voice-card-text">評価とは別に、考えていることや抱えている課題にアドバイスを頂く機会として有効に感じています</div></div>
+        <div class="voice-card"><div class="voice-card-text">上司と1on1を行うことで、モチベーションが向上したり、悩みに対して考えがクリアになることが多い</div></div>
+        <div class="voice-card"><div class="voice-card-text">相談すれば有効なアドバイスをいただけて悩みが解消することが多く、モチベーションの維持向上につながっている</div></div>
+        <div class="voice-card"><div class="voice-card-text">職制は忙しい中でも粘り強く1on1を継続している。業務自体の問題や悩みが解消している</div></div>
+        <div class="voice-card"><div class="voice-card-text">自分の考えを伝えやすい雰囲気づくりに感謝しています。日常的なコミュニケーションも親身に聞いてもらえる</div></div>
       </div>
     </div>
   </div>
@@ -1007,35 +1226,6 @@
   </div>
 </section>
 
-<!-- ⑤-2 COMPANION：伴走 -->
-<section class="companion-section" id="companion">
-  <div class="container">
-    <div class="reveal text-center">
-      <span class="section-tag">Our Commitment</span>
-      <h2 class="section-title">「あとは現場でがんばって」<br>とは、言いません</h2>
-      <p class="section-lead" style="margin:0 auto;">多くの支援は、研修や提案で終わります。でも、本当に難しいのはその後。現場が変わり始めるまでの、長く、地道な時間です。</p>
-    </div>
-
-    <div class="commit-list reveal">
-      <div class="commit-item">
-        <div class="commit-icon">◎</div>
-        <div class="commit-text">変化が定着するまで支援する</div>
-      </div>
-      <div class="commit-item">
-        <div class="commit-icon">◎</div>
-        <div class="commit-text">現場に足を運び、声を聞き続ける</div>
-      </div>
-      <div class="commit-item">
-        <div class="commit-icon">◎</div>
-        <div class="commit-text">くじけそうな時こそ伴走する</div>
-      </div>
-    </div>
-
-    <div class="companion-quote reveal">
-      <p class="section-closer">私たちは、現場が自ら動き出すその日まで、<br>決してハシゴを外しません。</p>
-    </div>
-  </div>
-</section>
 
 <!-- ⑧ COLUMN：noteへ誘導 -->
 <section class="column-section" id="column">
